@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://oyhodjglkyhx"]
+
+[ext_resource type="Script" uid="uid://c3iribfim3ir5" path="res://scenes/WorldMap.gd" id="1_ej7nn"]
+
+[node name="Control" type="Control" unique_id=896931388]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ej7nn")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=413983791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=302438230]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2039861229]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=945569207]
+layout_mode = 2
+
+[node name="BtnPlayer" type="Button" parent="MarginContainer/VBoxContainer" unique_id=330511129]
+layout_mode = 2
+text = "Jogador (Estatisticas)"
+
+[node name="BtnVillage" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1551938446]
+layout_mode = 2
+text = "Vila (Loja e Ferreiro)"
+
+[node name="BtnSect" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1957477747]
+layout_mode = 2
+text = "Seita"
+
+[node name="ZonesLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1941525159]
+layout_mode = 2
+text = "Zonas de Caça"
+
+[node name="BtnPlains" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1625556409]
+layout_mode = 2
+text = "Planicies"
+
+[node name="BtnSwamp" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1364291067]
+layout_mode = 2
+text = "Pântano"
+
+[node name="BtnMountains" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2034107441]
+layout_mode = 2
+text = "Montanhas"

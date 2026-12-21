@@ -1,0 +1,6 @@
+extends Control
+
+func _ready() -> void:
+	$VBoxContainer/BackButton.pressed.connect(
+		func(): get_tree().change_scene_to_file("res://scenes/WorldMap.tscn")
+	)
