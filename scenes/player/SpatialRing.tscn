@@ -33,7 +33,17 @@ text = "Anel Espacial (Inventario)"
 
 [node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=981026607]
 layout_mode = 2
-text = "Inventario Vazio"
+
+[node name="FeedbackLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1881370537]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1163266372]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=44978008]
+layout_mode = 2
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1259693937]
 layout_mode = 2

@@ -11,18 +11,44 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_as1ji")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=18338236]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1339680119]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1502272188]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=18338236]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1502272188]
 layout_mode = 2
 text = "Vila"
 
-[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=484682754]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=239794391]
+layout_mode = 2
+
+[node name="BtnShop" type="Button" parent="MarginContainer/VBoxContainer" unique_id=551678617]
+layout_mode = 2
+text = "Loja (Compra e venda)"
+
+[node name="BtnBoard" type="Button" parent="MarginContainer/VBoxContainer" unique_id=53266990]
+layout_mode = 2
+text = "Boletim (Quadro de missões)"
+
+[node name="BtnBlacksmith" type="Button" parent="MarginContainer/VBoxContainer" unique_id=222363406]
+layout_mode = 2
+text = "Ferreiro (Fabricar itens)"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=955935926]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=484682754]
 layout_mode = 2
 text = "Voltar ao Mapa"

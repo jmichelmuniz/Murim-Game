@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cqalrq3hoapap"]
+
+[ext_resource type="Script" uid="uid://bwahpbrn3ohbl" path="res://scenes/village/BlacksmithPanel.gd" id="1_b3310"]
+
+[node name="Control" type="Control" unique_id=513438994]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b3310")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1065865278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1746544252]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1302697231]
+layout_mode = 2
+text = "Ferreiro"
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=107496235]
+layout_mode = 2
+text = "Fabricação de itens e equipamentos (em construção)"
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1648716156]
+layout_mode = 2
+text = "Voltar"
