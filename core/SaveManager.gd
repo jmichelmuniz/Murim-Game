@@ -16,16 +16,15 @@ func save_game() -> void:
 		
 		"combat_power": GameState.combat_power,
 		"sect_name": GameState.sect_name,
-		"blacksmithing_level": GameState.blacksmithing_level,
-		"alchemy_level": GameState.alchemy_level,
-		"talisman_level": GameState.talisman_level,
 		"external_realm": GameState.external_realm,
 		"external_xp": GameState.external_xp,
 		"external_xp_max": GameState.external_xp_max,
+		"training_xp": GameState.training_xp,
 		"weapon_mastery": GameState.weapon_mastery,
 		"internal_realm": GameState.internal_realm,
 		"internal_xp": GameState.internal_xp,
 		"internal_xp_max": GameState.internal_xp_max,
+		"elemental_xp": GameState.elemental_xp,
 		"cultivation_method": GameState.cultivation_method,
 		"inventory": GameState.inventory,
 		"player_deck": GameState.player_deck
@@ -70,16 +69,15 @@ func load_game() -> bool:
 	
 	GameState.combat_power = int(parsed.get("combat_power", 10))
 	GameState.sect_name = (parsed.get("sect_name", "Sem Seita"))
-	GameState.blacksmithing_level = int(parsed.get("blacksmithing_level", 1))
-	GameState.alchemy_level = int(parsed.get("alchemy_level", 1))
-	GameState.talisman_level = int(parsed.get("talisman_level", 1))
 	GameState.external_realm = (parsed.get("external_realm", "Tempera do Corpo - Nv. 1"))
 	GameState.external_xp = int(parsed.get("external_xp", 0))
 	GameState.external_xp_max = int(parsed.get("external_xp_max", 100))
+	GameState.training_xp = int(parsed.get("training_xp", 0))
 	GameState.weapon_mastery = (parsed.get("weapon_mastery", {}))
 	GameState.internal_realm = (parsed.get("internal_realm", "Condensação de Qi - Nv. 1"))
 	GameState.internal_xp = int(parsed.get("internal_xp", 0))
 	GameState.internal_xp_max = int(parsed.get("internal_xp_max", 100))
+	GameState.elemental_xp = int(parsed.get("elemental_xp", 0))
 	GameState.cultivation_method = (parsed.get("cultivation_method", "Técnica Básica de Respiração"))
 	GameState.inventory = (parsed.get("inventory", []))
 	GameState.player_deck = (parsed.get("player_deck", []))
@@ -101,16 +99,15 @@ func delete_save() -> void:
 	
 	GameState.combat_power = 10
 	GameState.sect_name = "Sem Seita"
-	GameState.blacksmithing_level = 1
-	GameState.alchemy_level = 1
-	GameState.talisman_level = 1
 	GameState.external_realm = "Tempera do Corpo - Nv. 1"
 	GameState.external_xp = 0
 	GameState.external_xp_max = 100
+	GameState.training_xp = 0
 	GameState.weapon_mastery = {}
 	GameState.internal_realm = "Condensação de Qi - Nv. 1"
 	GameState.internal_xp = 0
 	GameState.internal_xp_max = 100
+	GameState.elemental_xp = 0
 	GameState.cultivation_method = "Técnica Básica de Respiração"
 	GameState.inventory = []
 	GameState.player_deck = []

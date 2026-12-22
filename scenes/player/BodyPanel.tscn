@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cm2lhb6frrig2"]
+
+[ext_resource type="Script" uid="uid://c4n2mwxnphfl" path="res://scenes/player/BodyPanel.gd" id="1_t73oj"]
+
+[node name="Control" type="Control" unique_id=779329723]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t73oj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1282596429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=442867318]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1621144140]
+layout_mode = 2
+text = "Corpo (Cultivação Externa)"
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=981026607]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1259693937]
+layout_mode = 2
+text = "Voltar"
