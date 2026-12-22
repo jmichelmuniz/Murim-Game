@@ -9,7 +9,7 @@ var current_hp: int = 100
 var max_hp: int = 100
 var current_qi: int = 50
 var max_qi: int = 100
-var spirit_stones: int = 0
+var spirit_stones: int = 100
 
 var has_created_character: bool = false
 var selected_zone: String = ""
@@ -55,6 +55,7 @@ func create_character(char_name: String, element: String) -> void:
 	player_element = element
 	has_created_character = true
 
+#Funções de meditação
 func get_current_rates() -> Dictionary:
 	if CULTIVATION_METHODS.has(cultivation_method):
 		return CULTIVATION_METHODS[cultivation_method]
@@ -102,3 +103,75 @@ func _check_external_breakthrough() -> void:
 		external_xp -= external_xp_max
 		external_xp_max = int(external_xp_max * 1.25)
 		external_realm = external_realm + " +"
+
+#Funções de inventario
+#Formato: {"id": String, "name": String, "category": String, "sell_price": int, "amount": int}
+func add_item(item_id: String, item_name: String, category: String, sell_price: int, amount: int = 1) -> void:
+	if amount <= 0:
+		return
+
+	for entry in inventory:
+		if str(entry.get("id", "")) == item_id:
+			entry["amount"] = int(entry.get("amount", 0)) + amount
+			return
+
+	inventory.append({
+		"id": item_id,
+		"name": item_name,
+		"category": category,
+		"sell_price": sell_price,
+		"amount": amount,
+	})
+
+func remove_item(item_id: String, amount: int = 1) -> bool:
+	if amount <= 0:
+		return false
+
+	for i in range(inventory.size()):
+		var entry: Dictionary = inventory[i]
+		if str(entry.get("id", "")) == item_id:
+			var current_amount: int = int(entry.get("amount", 0))
+			if current_amount < amount:
+				return false
+			var remaining: int = current_amount - amount
+			if remaining <= 0:
+				inventory.remove_at(i)
+			else:
+				entry["amount"] = remaining
+			return true
+
+	return false
+
+func get_item_amount(item_id: String) -> int:
+	for entry in inventory:
+		if str(entry.get("id", "")) == item_id:
+			return int(entry.get("amount", 0))
+	return 0
+
+func buy_item(item: Dictionary) -> bool:
+	var price: int = int(item.get("buy_price", 0))
+	if price <= 0 or spirit_stones < price:
+		return false
+
+	spirit_stones -= price
+	add_item(
+		str(item.get("id", "")),
+		str(item.get("name", "")),
+		str(item.get("category", "Geral")),
+		int(item.get("sell_price", 0)),
+		1
+	)
+	return true
+
+func sell_item(item_id: String) -> bool:
+	for entry in inventory:
+		if str(entry.get("id", "")) == item_id:
+			var current_amount: int = int(entry.get("amount", 0))
+			if current_amount <= 0:
+				return false
+			var sell_price: int = int(entry.get("sell_price", 0))
+			if not remove_item(item_id, 1):
+				return false
+			spirit_stones += sell_price
+			return true
+	return false

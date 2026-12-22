@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://sgbubgwpfibu"]
+
+[ext_resource type="Script" uid="uid://b6aln44j8aim7" path="res://scenes/village/ShopPanel.gd" id="1_lknas"]
+
+[node name="Control" type="Control" unique_id=513438994]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lknas")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1065865278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1746544252]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1302697231]
+layout_mode = 2
+text = "Loja"
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=107496235]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1515728973]
+layout_mode = 2
+
+[node name="BuyTitle" type="Label" parent="MarginContainer/VBoxContainer" unique_id=196707275]
+layout_mode = 2
+text = "Comprar"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1347293665]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BuyList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=886663019]
+layout_mode = 2
+
+[node name="SellTitle" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1602918463]
+layout_mode = 2
+text = "Vender (Anel Espacial)"
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=476446814]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SellList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer2" unique_id=547639964]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1648716156]
+layout_mode = 2
+text = "Voltar"
